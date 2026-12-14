@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>ElecWhat</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: system-ui, sans-serif;
+        font-size: 1.2em;
+        color: #54656f;
+        background: #f0f2f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          color: #aebac1;
+          background: #111b21;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <p id="text"></p>
+    <script>
+      document.getElementById("text").textContent = new URLSearchParams(location.search).get("text") || "Loading…";
+    </script>
+  </body>
+</html>
