@@ -19,5 +19,6 @@
   "clear_cache_message": "Cache leeren ({size})?",
   "clear_cache_detail": "Zwischengespeicherte Bilder und Videos werden bei Bedarf erneut heruntergeladen. Sie bleiben angemeldet und Ihre Chats sind nicht betroffen.",
   "clear_cache_done": "Cache geleert, {size} freigegeben",
+  "load_failed": "Keine Verbindung zu WhatsApp, neuer Versuch…",
   "quit": "Beenden"
 }

@@ -447,27 +447,26 @@ function main() {
       });
 
       const url = config.get("url", "https://web.whatsapp.com/");
-      mainWindow.webContents.on("did-fail-load", async (ev) => {
-        consola.warn("did-fail-load");
-        notif({
-          body: "Failed to load",
-        }).on("click", () => {
-          windowShow(mainWindow);
+      let retryTimer = null;
+      const loadMain = () => {
+        clearTimeout(retryTimer);
+        retryTimer = setTimeout(loadMain, config.get("retry-interval", 15000));
+        mainWindow.webContents.loadURL(url).catch((err) => {
+          consola.warn("load failed", err.message);
+          if (err.code !== "ERR_ABORTED") {
+            notif({ body: translations?.load_failed ?? "Cannot connect to WhatsApp, retrying…" }).on("click", () =>
+              windowShow(mainWindow),
+            );
+          }
         });
-
-        setTimeout(
-          () => {
-            consola.info("retry");
-            mainWindow.webContents.loadURL(url);
-          },
-          config.get("retry-interval", 15000),
-        );
-      });
+      };
+      // not emitted for error pages
+      mainWindow.webContents.on("did-navigate", () => clearTimeout(retryTimer));
 
       if (isDebug) {
         mainWindow.webContents.loadFile("static/debug.html");
       } else {
-        mainWindow.webContents.loadURL(url);
+        loadMain();
       }
     });
 
