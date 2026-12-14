@@ -18,6 +18,8 @@ import {
   defaultQuitOnClose,
   versionInfo,
   formatSize,
+  packaging,
+  isGnome,
 } from "./util.mjs";
 import contextMenu from "electron-context-menu";
 import { debounce } from "lodash-es";
@@ -277,7 +279,9 @@ function main() {
       }
 
       const trayIcon = getUserIcon("app", state) || path.join(import.meta.dirname, "..", "static", "app.png");
-      const tray = new Tray(trayIcon);
+      let tray = null;
+      // latest favicon, so a tray created late starts with the current icon
+      let newestIconImg = null;
       const trayContextMenu = Menu.buildFromTemplate([
         {
           label: translations?.show_hide ?? "Show/Hide",
@@ -342,11 +346,21 @@ function main() {
           },
         },
       ]);
-      tray.setToolTip(pkg.name);
-      tray.setContextMenu(trayContextMenu);
-      tray.on("click", () => {
-        toggleVisibility(mainWindow);
-      });
+      const createTray = () => {
+        tray = new Tray(newestIconImg || trayIcon);
+        tray.setToolTip(pkg.name);
+        tray.setContextMenu(trayContextMenu);
+        tray.on("click", () => {
+          toggleVisibility(mainWindow);
+        });
+      };
+      if (isGnome && (packaging === "snap" || packaging === "appimage" || packaging === "flatpak")) {
+        // GNOME AppIndicator gets stuck on "..." if the tray registers before
+        // Chromium has written its icon file, so wait for startup to settle
+        setTimeout(createTray, 5000);
+      } else {
+        createTray();
+      }
 
       const notif = (options) => {
         const n = new Notification({
@@ -422,7 +436,8 @@ function main() {
           // test that the icon corresponds to the last emitted event
           // sometimes an old icon takes time to download and arrives late
           if (img && lastFaviconUrl === newestIcon) {
-            tray.setImage(img);
+            newestIconImg = img;
+            tray?.setImage(img);
             // we could also extract it from the page title, may be more reliable
             const unreadCount = getUnreadCountFromFavicon(lastFaviconUrl);
             app.setBadgeCount(unreadCount); // libunity
