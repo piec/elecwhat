@@ -54,12 +54,15 @@ Also I just wanted a simple and stable client and thought it could be done witho
 
 ## Configuration
 
+The file is [JSONC](https://code.visualstudio.com/docs/languages/json#_json-with-comments):
+JSON with `//` and `/* */` comments and trailing commas allowed.
 
 `~/.config/elecwhat/config.json`:
 
 (or for snap: `~/snap/elecwhat/current/.config/elecwhat/config.json`,
 for flatpak: `~/.var/app/fr.carru.elecwhat/config/elecwhat/config.json`)
-```
+
+```jsonc
 {
   "log-level": "info",
   "notification-prefix": "elecwhat - ",
