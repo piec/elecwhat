@@ -32,28 +32,33 @@ Also I just wanted a simple and stable client and thought it could be done witho
 * **or** [Buildkite deb] with `--no-sandbox` because of [issue]
 * **or** .deb file in [Releases] with `--no-sandbox` because of [issue]
 * **or** AppImage in [Releases] with `--no-sandbox` because of [issue]
+* **or** Flatpak in [Releases]
 
 ### Arch Linux:
 * [AUR package]: `yay -S elecwhat-bin`
 * **or** Pacman package in [Releases]
 * **or** AppImage in [Releases]
+* **or** Flatpak in [Releases]
 
 ### Debian:
 * [Buildkite deb]
 * **or** .deb file in [Releases]
 * **or** AppImage in [Releases]
+* **or** Flatpak in [Releases]
 
 ### Fedora:
 * [Buildkite rpm]
 * **or** rpm file in [Releases]
 * **or** AppImage in [Releases]
+* **or** Flatpak in [Releases]
 
 ## Configuration
 
 
 `~/.config/elecwhat/config.json`:
 
-(or for snap: `~/snap/elecwhat/current/.config/elecwhat/config.json`)
+(or for snap: `~/snap/elecwhat/current/.config/elecwhat/config.json`,
+for flatpak: `~/.var/app/fr.carru.elecwhat/config/elecwhat/config.json`)
 ```
 {
   "log-level": "info",
