@@ -19,6 +19,7 @@
   "clear_cache_message": "Limpar o cache ({size})?",
   "clear_cache_detail": "As imagens e vídeos em cache serão baixados novamente quando necessário. Você continuará conectado e suas conversas não serão afetadas.",
   "clear_cache_done": "Cache limpo, {size} liberados",
+  "loading": "Carregando…",
   "load_failed": "Não foi possível conectar ao WhatsApp, tentando novamente…",
   "quit": "Sair"
 }

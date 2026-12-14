@@ -19,6 +19,7 @@
   "clear_cache_message": "Vider le cache ({size}) ?",
   "clear_cache_detail": "Les images et vidéos en cache seront téléchargées de nouveau si besoin. Vous restez connecté et vos discussions ne sont pas affectées.",
   "clear_cache_done": "Cache vidé, {size} libérés",
+  "loading": "Chargement…",
   "load_failed": "Impossible de se connecter à WhatsApp, nouvelle tentative…",
   "quit": "Quitter"
 }

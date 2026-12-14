@@ -378,8 +378,15 @@ function main() {
           consola.error("executeJavaScript", err);
         }
       }
+      const loadingFile = path.join(import.meta.dirname, "..", "static", "loading.html");
+      const isLoadingPage = (pageUrl) => pageUrl.startsWith("file:") && pageUrl.includes("/static/loading.html");
+      const showLoading = (text) => mainWindow.webContents.loadFile(loadingFile, { query: { text } }).catch(() => {});
+
       mainWindow.webContents.on("did-finish-load", async (ev) => {
         consola.debug("did-finish-load");
+        if (isLoadingPage(mainWindow.webContents.getURL())) {
+          return;
+        }
         // builtin scripts
         const scripts = ["injected.js"];
         consola.debug("load scripts", scripts);
@@ -454,19 +461,23 @@ function main() {
         mainWindow.webContents.loadURL(url).catch((err) => {
           consola.warn("load failed", err.message);
           if (err.code !== "ERR_ABORTED") {
-            notif({ body: translations?.load_failed ?? "Cannot connect to WhatsApp, retrying…" }).on("click", () =>
-              windowShow(mainWindow),
-            );
+            const message = translations?.load_failed ?? "Cannot connect to WhatsApp, retrying…";
+            showLoading(message);
+            notif({ body: message }).on("click", () => windowShow(mainWindow));
           }
         });
       };
       // not emitted for error pages
-      mainWindow.webContents.on("did-navigate", () => clearTimeout(retryTimer));
+      mainWindow.webContents.on("did-navigate", (ev, navUrl) => {
+        if (!isLoadingPage(navUrl)) {
+          clearTimeout(retryTimer);
+        }
+      });
 
       if (isDebug) {
         mainWindow.webContents.loadFile("static/debug.html");
       } else {
-        loadMain();
+        showLoading(translations?.loading ?? "Loading…").then(loadMain);
       }
     });
 
