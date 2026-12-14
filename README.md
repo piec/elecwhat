@@ -64,10 +64,16 @@ for flatpak: `~/.var/app/fr.carru.elecwhat/config/elecwhat/config.json`)
   "log-level": "info",
   "notification-prefix": "elecwhat - ",
 
-  "quit-on-close": false,
+  "quit-on-close": false, // default: true on GNOME, false elsewhere
   "show-at-startup": false,
+  "close-chat-on-hide": true, // close the open chat when the window is hidden
 
   "dbus": true,
+  "register-url-scheme": true, // handle whatsapp:// links
+  "refresh-autostart": true, // keep the "Start on login" entry up to date
+
+  "url": "https://web.whatsapp.com/",
+  "retry-interval": 15000, // ms between retries
 
   "menu-bar": true,
   "menu-bar-auto-hide": true,
@@ -92,7 +98,7 @@ for flatpak: `~/.var/app/fr.carru.elecwhat/config/elecwhat/config.json`)
   "open-dev-tools": false,
 
   "scripts": [
-    # ~/.config/elecwhat/user-scripts/myscript.js
+    // ~/.config/elecwhat/user-scripts/myscript.js
     "${userData}/user-scripts/myscripts.js"
   ],
   "icons-directory": "..."
